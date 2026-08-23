@@ -22,6 +22,7 @@ Most modern web development has lost its mind. To save a simple note, developers
 - ✅ **0 build steps** — edit code, hit refresh (F5), see changes instantly.
 - ✅ **Local-First & Private** — data lives in browser `localStorage`. No tracking, no latency.
 - ✅ **Offline PWA** — service worker (`sw.js`) caches the entire app shell. Works on planes, trains, and off-grid.
+- ✅ **Data Portability** — 1-click JSON backup export & restore.
 - ✅ **Runs on a $5 VPS or a potato** — single command deploy.
 
 ---
@@ -30,12 +31,13 @@ Most modern web development has lost its mind. To save a simple note, developers
 
 | Feature | Description |
 | :--- | :--- |
-| **⚡ Quick Capture (`⌘ K` / `Ctrl+K`)** | Capture notes, links, quotes, and images in under 1 second without leaving your flow. |
-| **🔍 Instant Search (`⌘ P` / `Ctrl+P`)** | Sub-millisecond client search across titles, snippets, URLs, and types. |
-| **🎨 Tactile Visual Cards** | Rich card layouts: warm yellow paper notes, blue link badges, quotes, visual gradient clips. |
+| **⚡ Quick Capture (`⌘ K` / `Ctrl+K`)** | Capture notes, links, quotes, and images in under 1 second with live auto-detection. |
+| **🔍 Spotlight Search (`⌘ P` / `Ctrl+P`)** | Sub-millisecond client search with Arrow key navigation across titles, text, URLs, and types. |
+| **🎨 Tactile Visual Cards** | Rich card layouts: warm yellow paper notes, blue link badges, quotes, visual image clips. |
 | **📥 Inbox / Archive Flow** | Keep your mental space clean. Triage in Inbox, star to Favorites (`♥`), sweep to Archive. |
 | **🎛 Grid (▦) & List (☷) Views** | Seamlessly switch between a visual card mosaic and a high-density list. |
-| **📱 Offline PWA** | Installable as a native desktop/mobile app via `manifest.webmanifest` + `sw.js`. |
+| **💾 1-Click Backup (`⌘ E` / `Ctrl+E`)** | Full JSON export and restore for 100% data sovereignty. |
+| **📱 Offline PWA & Mobile Bar** | Standalone installable app with responsive bottom navigation for phone thumb reach. |
 
 ---
 
@@ -98,9 +100,11 @@ This repository follows radical structural discipline. The entire app is constra
 | Shortcut | Action |
 | :--- | :--- |
 | <kbd>⌘</kbd> + <kbd>K</kbd> / <kbd>Ctrl</kbd> + <kbd>K</kbd> | Open Quick Capture |
-| <kbd>⌘</kbd> + <kbd>P</kbd> / <kbd>Ctrl</kbd> + <kbd>P</kbd> | Open Instant Search |
+| <kbd>⌘</kbd> + <kbd>P</kbd> / <kbd>Ctrl</kbd> + <kbd>P</kbd> | Open Spotlight Search |
+| <kbd>⌘</kbd> + <kbd>E</kbd> / <kbd>Ctrl</kbd> + <kbd>E</kbd> | Export JSON Backup |
+| <kbd>?</kbd> | Open Shortcuts Guide |
+| <kbd>↑</kbd> / <kbd>↓</kbd> + <kbd>Enter</kbd> | Navigate and open search results |
 | <kbd>Esc</kbd> | Close any open modal |
-| <kbd>Enter</kbd> | Save memory from capture modal |
 
 ---
 
