@@ -19,32 +19,149 @@
       <button class="capture-button" id="capture-button" type="button"><span class="plus">+</span><span>Capture</span><kbd>⌘ K</kbd></button>
       <nav class="nav-stack" aria-label="Memory views">
         <a class="nav-item is-active" href="#inbox" data-route="inbox"><span class="nav-icon">○</span>Inbox <span class="count" id="inbox-count">0</span></a>
-        <a class="nav-item" href="#all" data-route="all"><span class="nav-icon">▦</span>All memories</a>
-        <a class="nav-item" href="#favorites" data-route="favorites"><span class="nav-icon">♡</span>Favorites</a>
-        <a class="nav-item" href="#archive" data-route="archive"><span class="nav-icon">⌁</span>Archive</a>
+        <a class="nav-item" href="#all" data-route="all"><span class="nav-icon">▦</span>All memories <span class="count" id="all-count">0</span></a>
+        <a class="nav-item" href="#favorites" data-route="favorites"><span class="nav-icon">♡</span>Favorites <span class="count" id="fav-count">0</span></a>
+        <a class="nav-item" href="#archive" data-route="archive"><span class="nav-icon">⌁</span>Archive <span class="count" id="archive-count">0</span></a>
       </nav>
       <div class="sidebar-foot">
-        <div class="sync-state"><span class="sync-dot"></span><span id="sync-label">Local workspace</span></div>
-        <button class="profile-button" type="button" id="profile-button"><span class="avatar">J</span><span><strong>Jordan’s mind</strong><small>Personal space</small></span><span class="more">···</span></button>
+        <div class="sync-state"><span class="sync-dot"></span><span id="sync-label">Local-first • 0 cloud</span></div>
+        <button class="profile-button" type="button" id="profile-button" aria-label="Open workspace settings and stats"><span class="avatar">J</span><span><strong>Jordan’s mind</strong><small id="workspace-subhead">5 memories stored</small></span><span class="more">···</span></button>
       </div>
     </aside>
 
     <main class="main-content">
       <header class="topbar">
         <div class="breadcrumbs"><span>Workspace</span><span>/</span><strong id="page-kicker">Inbox</strong></div>
-        <div class="top-actions"><button class="icon-button" id="search-button" type="button" aria-label="Search memories">⌕</button><button class="icon-button" id="help-button" type="button" aria-label="Help">?</button><button class="avatar top-avatar" type="button">J</button></div>
+        <div class="top-actions">
+          <button class="icon-button" id="search-button" type="button" aria-label="Search memories (⌘P)" title="Search (⌘P)">⌕</button>
+          <button class="icon-button" id="export-button" type="button" aria-label="Export backup" title="Backup (⌘E)">⤓</button>
+          <button class="icon-button" id="help-button" type="button" aria-label="Keyboard shortcuts (?)" title="Shortcuts (?)">?</button>
+          <button class="avatar top-avatar" id="top-avatar-button" type="button" aria-label="Profile and stats">J</button>
+        </div>
       </header>
       <div class="page-wrap">
-        <section class="welcome-row"><div><p class="eyebrow" id="eyebrow">TUESDAY, AUGUST 23</p><h1 id="page-title">Good morning, Jordan<span class="title-dot">.</span></h1><p class="subhead" id="page-subhead">Your latest thoughts, links, and visual notes in one quiet place.</p></div><div class="view-toggle" role="group" aria-label="Change layout"><button class="toggle-button is-selected" data-view="grid" type="button">▦</button><button class="toggle-button" data-view="list" type="button">☷</button></div></section>
-        <div class="filter-row"><div class="filter-pills" id="filter-pills"><button class="filter-pill is-selected" data-filter="all" type="button">Everything</button><button class="filter-pill" data-filter="links" type="button">Links</button><button class="filter-pill" data-filter="notes" type="button">Notes</button><button class="filter-pill" data-filter="images" type="button">Images</button></div><button class="sort-button" id="sort-button" type="button">Recently added <span>⌄</span></button></div>
+        <section class="welcome-row">
+          <div>
+            <p class="eyebrow" id="eyebrow">TODAY</p>
+            <h1 id="page-title">Good morning, Jordan<span class="title-dot">.</span></h1>
+            <p class="subhead" id="page-subhead">Your latest thoughts, links, and visual notes in one quiet place.</p>
+          </div>
+          <div class="view-toggle" role="group" aria-label="Change layout">
+            <button class="toggle-button is-selected" data-view="grid" type="button" title="Grid layout">▦</button>
+            <button class="toggle-button" data-view="list" type="button" title="List layout">☷</button>
+          </div>
+        </section>
+        <div class="filter-row">
+          <div class="filter-pills" id="filter-pills">
+            <button class="filter-pill is-selected" data-filter="all" type="button">Everything</button>
+            <button class="filter-pill" data-filter="notes" type="button">Notes</button>
+            <button class="filter-pill" data-filter="links" type="button">Links</button>
+            <button class="filter-pill" data-filter="quotes" type="button">Quotes</button>
+            <button class="filter-pill" data-filter="images" type="button">Images</button>
+          </div>
+          <button class="sort-button" id="sort-button" type="button">Recently added <span>⌄</span></button>
+        </div>
         <section id="memory-view" aria-live="polite"></section>
       </div>
     </main>
   </div>
 
-  <div class="modal-backdrop" id="capture-modal" hidden><section class="capture-modal" role="dialog" aria-modal="true" aria-labelledby="capture-title"><button class="modal-close" id="close-capture" type="button" aria-label="Close capture">×</button><p class="eyebrow">NEW MEMORY</p><h2 id="capture-title">Save something worth keeping.</h2><p class="modal-copy">Drop a link, write a note, or paste a thought. It stays on this device until you decide what it means.</p><form id="capture-form"><label for="capture-input">What’s on your mind?</label><textarea id="capture-input" required placeholder="Paste a link or start writing…"></textarea><div class="capture-type"><button type="button" class="type-chip is-active" data-type="note">Note</button><button type="button" class="type-chip" data-type="link">Link</button><button type="button" class="type-chip" data-type="image">Image</button></div><button class="primary-button" type="submit">Save to inbox <span>↵</span></button></form></section></div>
-  <div class="modal-backdrop" id="search-modal" hidden><section class="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-title"><button class="modal-close" id="close-search" type="button" aria-label="Close search">×</button><p class="eyebrow">FIND A MEMORY</p><h2 id="search-title">Search your mind.</h2><input id="search-input" class="search-input" type="search" placeholder="Try “light”, “design”, or a URL…" autocomplete="off"><div id="search-results" class="search-results"><p class="search-hint">Search across your saved thoughts, links, and images.</p></div></section></div>
-  <div class="modal-backdrop" id="detail-modal" hidden><section class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title"><button class="modal-close" id="close-detail" type="button" aria-label="Close memory">×</button><div id="detail-content"></div></section></div>
+  <!-- Mobile Bottom Action Bar -->
+  <nav class="mobile-bottom-bar" aria-label="Mobile Navigation">
+    <a class="mobile-tab is-active" href="#inbox" data-route="inbox"><span class="tab-icon">○</span><span>Inbox</span></a>
+    <a class="mobile-tab" href="#all" data-route="all"><span class="tab-icon">▦</span><span>All</span></a>
+    <button class="mobile-capture-btn" id="mobile-capture" type="button" aria-label="Capture">+</button>
+    <a class="mobile-tab" href="#favorites" data-route="favorites"><span class="tab-icon">♡</span><span>Favs</span></a>
+    <button class="mobile-tab" id="mobile-search" type="button"><span class="tab-icon">⌕</span><span>Search</span></button>
+  </nav>
+
+  <!-- Capture Modal -->
+  <div class="modal-backdrop" id="capture-modal" hidden>
+    <section class="capture-modal" role="dialog" aria-modal="true" aria-labelledby="capture-title">
+      <button class="modal-close" id="close-capture" type="button" aria-label="Close capture">×</button>
+      <p class="eyebrow">NEW MEMORY</p>
+      <h2 id="capture-title">Save something worth keeping.</h2>
+      <p class="modal-copy">Drop a link, note, quote, or image URL. Everything is saved locally on your device in real-time.</p>
+      <form id="capture-form">
+        <label for="capture-input">What’s on your mind?</label>
+        <textarea id="capture-input" required placeholder="Paste a link, quote, or start writing notes…"></textarea>
+        <div class="capture-options-row">
+          <div class="capture-type" id="capture-type-chips">
+            <button type="button" class="type-chip is-active" data-type="note">Note</button>
+            <button type="button" class="type-chip" data-type="link">Link</button>
+            <button type="button" class="type-chip" data-type="quote">Quote</button>
+            <button type="button" class="type-chip" data-type="image">Image</button>
+          </div>
+          <span class="auto-detect-hint" id="auto-detect-hint">Auto-detecting...</span>
+        </div>
+        <button class="primary-button" type="submit">Save to inbox <span>↵</span></button>
+      </form>
+    </section>
+  </div>
+
+  <!-- Search Modal -->
+  <div class="modal-backdrop" id="search-modal" hidden>
+    <section class="search-modal" role="dialog" aria-modal="true" aria-labelledby="search-title">
+      <button class="modal-close" id="close-search" type="button" aria-label="Close search">×</button>
+      <p class="eyebrow">SPOTLIGHT SEARCH</p>
+      <h2 id="search-title">Search your mind.</h2>
+      <input id="search-input" class="search-input" type="search" placeholder="Type to search notes, links, authors, or URLs…" autocomplete="off">
+      <div id="search-results" class="search-results">
+        <p class="search-hint">Search across your saved thoughts, links, quotes, and images.</p>
+      </div>
+      <div class="search-footer">
+        <span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span>
+        <span><kbd>↵</kbd> to open</span>
+        <span><kbd>esc</kbd> to close</span>
+      </div>
+    </section>
+  </div>
+
+  <!-- Detail & Edit Modal -->
+  <div class="modal-backdrop" id="detail-modal" hidden>
+    <section class="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+      <button class="modal-close" id="close-detail" type="button" aria-label="Close memory">×</button>
+      <div id="detail-content"></div>
+    </section>
+  </div>
+
+  <!-- Workspace & Stats Modal -->
+  <div class="modal-backdrop" id="profile-modal" hidden>
+    <section class="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+      <button class="modal-close" id="close-profile" type="button" aria-label="Close settings">×</button>
+      <p class="eyebrow">YOUR WORKSPACE</p>
+      <h2 id="profile-title">Jordan’s Mind</h2>
+      <p class="modal-copy">100% private, local-first memory store. Zero trackers, zero cloud servers.</p>
+      <div class="stats-grid" id="stats-grid"></div>
+      <div class="backup-actions">
+        <h3>Data Sovereignty & Backups</h3>
+        <p>Export all memories as JSON anytime or restore from a backup file.</p>
+        <div class="button-row">
+          <button class="action-btn" id="btn-export-json" type="button">⤓ Export JSON Backup</button>
+          <button class="action-btn" id="btn-trigger-import" type="button">⤒ Restore Backup</button>
+          <input type="file" id="import-file" accept=".json,application/json" hidden>
+        </div>
+        <button class="danger-link" id="btn-reset-seeds" type="button">Restore Default Seeds</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Keyboard Shortcuts Guide Modal -->
+  <div class="modal-backdrop" id="shortcuts-modal" hidden>
+    <section class="shortcuts-modal" role="dialog" aria-modal="true" aria-labelledby="shortcuts-title">
+      <button class="modal-close" id="close-shortcuts" type="button" aria-label="Close shortcuts">×</button>
+      <p class="eyebrow">QUICK COMMANDS</p>
+      <h2 id="shortcuts-title">Keyboard Shortcuts</h2>
+      <div class="shortcuts-table">
+        <div class="shortcut-row"><span>Quick Capture</span><span class="keys"><kbd>⌘</kbd> + <kbd>K</kbd> / <kbd>Ctrl+K</kbd></span></div>
+        <div class="shortcut-row"><span>Spotlight Search</span><span class="keys"><kbd>⌘</kbd> + <kbd>P</kbd> / <kbd>Ctrl+P</kbd></span></div>
+        <div class="shortcut-row"><span>Export Backup</span><span class="keys"><kbd>⌘</kbd> + <kbd>E</kbd> / <kbd>Ctrl+E</kbd></span></div>
+        <div class="shortcut-row"><span>Shortcuts Help</span><span class="keys"><kbd>?</kbd></span></div>
+        <div class="shortcut-row"><span>Dismiss Any Modal</span><span class="keys"><kbd>Esc</kbd></span></div>
+      </div>
+    </section>
+  </div>
+
   <div class="toast" id="toast" role="status"></div>
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="app.js"></script>
